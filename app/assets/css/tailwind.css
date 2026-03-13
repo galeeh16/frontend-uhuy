@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap');
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html, body {
+    @apply transition-colors duration-500 ease-in-out;
+  }
+}
+
+@theme {
+  /* Menimpa font family default (sans) */
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-uhuy: "Pacifico", system-ui;
+
+  --color-base-50: #fafafa;
+  --color-base-100: #f4f4f5;
+  --color-base-200: #e4e4e7;
+  --color-base-300: #d4d4d8;
+  --color-base-400: #a1a1aa;
+  --color-base-500: #71717a;
+  --color-base-600: #52525b;
+  --color-base-700: #3f3f46;
+  --color-base-800: #27272a;
+  --color-base-900: #18181b;
+  --color-base-950: #09090b;
+
+  --color-brand-50: #f1f8f7;
+  --color-brand-100: #dcece9;
+  --color-brand-200: #bad9d4;
+  --color-brand-300: #8ebbb3;
+  --color-brand-400: #62968d;
+  --color-brand-500: #3c726a; /* Warna 'Main' yang sedikit lebih terang */
+  --color-brand-600: #2a5a53;
+  --color-brand-700: #165a50; /* HEX ASLI ANDA DI SINI */
+  --color-brand-800: #124840;
+  --color-brand-900: #0f3b35;
+  --color-brand-950: #08211e;
+
+  --color-brand-primary: var(--color-brand-700); /* Hijau gelap tombol Log In */
+  --color-brand-accent: #c0ff72;  /* Hijau neon */
+  --color-brand-surface: var(--color-zinc-50); /* Background abu-abu sangat muda */
+
+  --animate-overlay-show: overlayShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-content-show: contentShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-slideDown: slideDown 300ms cubic-bezier(0.87, 0, 0.13, 1);
+  --animate-slideUp: slideUp 300ms cubic-bezier(0.87, 0, 0.13, 1);
+
+  @keyframes slideDown {
+    from { height: 0; opacity: 0; }
+    to { height: var(--reka-collapsible-content-height); opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { height: var(--reka-collapsible-content-height); opacity: 1; }
+    to { height: 0; opacity: 0; }
+  }
+
+  @keyframes overlayShow {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes contentShow {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -48%) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  --animate-dropdown-show: dropdownShow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  
+  @keyframes dropdownShow {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+/* Opsional: Menghilangkan transisi saat awal load agar tidak aneh */
+.js-focus-visible :focus:not(.focus-visible) {
+    outline: none;
+}
+
+/* .router-link-exact-active {
+    @apply bg-brand-700 text-white dark:bg-brand-700 dark:text-white;
+} */
+
+.navbar-landing {
+  /* Memaksa elemen masuk ke GPU layer */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000;
+}
+
+:root {
+  /* Paksa DatePicker menggunakan font yang sama dengan body/parent */
+  --dp-font-family: inherit !important;
+  --dp-font-size: 0.875rem !important;
+}
+
+.dp__theme_light {
+  --dp-background-color: #fff;
+  --dp-text-color: var(--color-base-700) !important;
+  --dp-hover-color: #f3f3f3;
+  --dp-hover-text-color: var(--color-base-800) !important;
+  --dp-hover-icon-color: var(--color-base-200);
+  --dp-primary-color: var(--color-brand-700) !important;
+  --dp-primary-disabled-color: var(--color-brand-500) !important;
+  --dp-primary-text-color: #f8f5f5;
+  --dp-secondary-color: #c0c4cc;
+  --dp-border-color: #ddd;
+  --dp-menu-border-color: #ddd;
+  --dp-border-color-hover: #aaaeb7;
+  --dp-border-color-focus: #aaaeb7;
+  --dp-disabled-color: #f6f6f6;
+  --dp-scroll-bar-background: #f3f3f3;
+  --dp-scroll-bar-color: #959595;
+  --dp-success-color: #76d275;
+  --dp-success-color-disabled: #a3d9b1;
+  --dp-icon-color: var(--color-base-500) !important;
+  --dp-danger-color: #ff6f60;
+  --dp-marker-color: #ff6f60;
+  --dp-tooltip-color: #fafafa;
+  --dp-disabled-color-text: #8e8e8e;
+  --dp-highlight-color: rgb(25 118 210 / 10%);
+  --dp-range-between-dates-background-color: var(--dp-hover-color, #f3f3f3);
+  --dp-range-between-dates-text-color: var(--dp-hover-text-color, #212121);
+  --dp-range-between-border-color: var(--dp-hover-color, #f3f3f3);
+}
+
+/* Pastikan semua elemen di dalam kalender juga mengikuti font-family ini */
+.dp__main {
+  font-family: inherit !important;
+}
+
+/* Kustomisasi input agar font-nya tidak ter-override CSS bawaan library */
+.datepicker-custom input {
+  font-family: inherit !important;
+}
+
+.dp__action_row { display: none !important; }
